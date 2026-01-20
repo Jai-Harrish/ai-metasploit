@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exploit Prediction using AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card {
+            border-radius: 1rem;
+        }
+        .progress {
+            height: 25px;
+        }
+        .label-bold {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow p-4">
+                    <h2 class="mb-4 text-center">
+                        <span class="me-2">🔐</span>Exploit Prediction using AI
+                    </h2>
+
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="file" class="form-label label-bold">Select Nmap XML File:</label>
+                            <input type="file" class="form-control" name="file" accept=".xml" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Predict</button>
+                        </div>
+                    </form>
+
+                    {% if prediction_result %}
+                    <div class="mt-4">
+                        <h4><span class="label-bold">Prediction:</span> {{ prediction_result }}</h4>
+                        <div class="mt-2">
+                            <label class="label-bold">Confidence:</label>
+                            <div class="progress">
+                                <div class="progress-bar bg-danger" role="progressbar" style="width: {{ (confidence[0] * 100) | round(2) }}%">Fail: {{ (confidence[0]*100) | round(2) }}%</div>
+                                <div class="progress-bar bg-success" role="progressbar" style="width: {{ (confidence[1] * 100) | round(2) }}%">Success: {{ (confidence[1]*100) | round(2) }}%</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h5 class="label-bold">Parsed Input Features:</h5>
+                            <ul>
+                                {% for key, value in features.items() %}
+                                    <li><strong>{{ key }}:</strong> {{ value }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        {% if modules %}
+                        <div class="mt-4">
+                            <h5 class="label-bold">Recommended Metasploit Modules:</h5>
+                            <ul>
+                                {% for mod in modules %}
+                                    <li><code>{{ mod }}</code></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    {% if error %}
+                        <div class="alert alert-danger mt-4">Error: {{ error }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

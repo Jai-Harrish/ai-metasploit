@@ -1,0 +1,12 @@
+README.md
+setup.py
+msf_ai/__init__.py
+msf_ai/msf_ai_cli.py
+msf_ai/predict.py
+msf_ai.egg-info/PKG-INFO
+msf_ai.egg-info/SOURCES.txt
+msf_ai.egg-info/dependency_links.txt
+msf_ai.egg-info/entry_points.txt
+msf_ai.egg-info/requires.txt
+msf_ai.egg-info/top_level.txt
+msf_ai/model/exploit_predictor_model_rf.joblib

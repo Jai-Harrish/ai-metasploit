@@ -1,0 +1,2 @@
+[console_scripts]
+msf-ai = msf_ai.msf_ai_cli:main
