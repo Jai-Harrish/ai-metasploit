@@ -1,17 +1,24 @@
-# MSF-AI: AI-Powered Exploit Recommendation System
+# Metasploit AI Exploit Module Recommender 🔐🤖
 
-`msf-ai` is a command-line tool that uses machine learning to predict whether an exploit is likely to succeed based on Nmap scan results. It integrates artificial intelligence into the Metasploit workflow to assist penetration testers in prioritizing exploit attempts.
+This project uses machine learning to recommend Metasploit exploit modules based on Nmap scan results. Built with Python, scikit-learn, and integrated with a CLI and web interface.
 
----
+## 💡 Features
+- Predicts the best Metasploit module based on port, protocol, service, etc.
+- CLI tool (`msf-ai scan.xml`)
+- Flask web app to upload and view predictions
+- Self-trainable model using user-provided scan data
 
-## 🔍 Features
+## 📂 Folder Structure
+- `msf_ai/` – model, CLI, predictor
+- `webapp/` – Flask UI
+- `model/` – saved .joblib model + encoders
 
-- 📦 Accepts standard Nmap XML output files
-- 🤖 Predicts exploit success/failure using a trained ML model
-- 📊 Outputs classification confidence (probability)
-- 💡 Works offline, lightweight, CLI-friendly
-- 🧠 Trained on synthetic + real-world scan data (DVWA, Metasploitable, CIC IDS)
+## 🚀 Quickstart
 
+```bash
+pip install -r requirements.txt
+python webapp/app.py
+```
 ---
 
 ## ⚙️ Installation
@@ -20,4 +27,14 @@
 git clone https://github.com/your-username/msf-ai
 cd msf-ai
 pip install .
+```
+---
+## 🧠 Model Training
+```bash
+python train_model.py
+```
 
+---
+
+## Input Example 
+Upload any .xml output from Nmap.
